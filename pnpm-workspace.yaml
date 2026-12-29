@@ -1,0 +1,4 @@
+# esbuild ships its binary as an optional dependency, so its install script is not needed.
+# Install scripts of every other package stay blocked by default.
+allowBuilds:
+  esbuild: false

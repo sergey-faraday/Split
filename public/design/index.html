@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Дизайн-система «Сочтёмся»: стиль, компоненты, паттерны, интерактивный прототип и кейс о том, как сделан сервис."
+    />
+    <title>Дизайн-система · Сочтёмся</title>
+    <link rel="icon" href="assets/sochtemsya-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/foundations.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/patterns.css" />
+    <link rel="stylesheet" href="css/prototype.css" />
+    <link rel="stylesheet" href="css/select.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/case.css" />
+    <!-- Found only after other files are read: asking for them early saves a round trip. -->
+    <link rel="modulepreload" href="js/icons.js" />
+    <link rel="modulepreload" href="js/catalog.js" />
+    <link rel="modulepreload" href="js/gallery.js" />
+    <link rel="modulepreload" href="js/tokens.js" />
+    <script defer src="runtime/shared.js"></script>
+    <script defer src="runtime/select.js"></script>
+    <script defer src="runtime/patterns.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="skip"
+      onclick="
+        document.getElementById('main').focus()
+        return false
+      "
+      >К содержимому</a
+    >
+    <header id="topbar"></header>
+    <main id="main" tabindex="-1"></main>
+    <dialog id="finder" aria-label="Поиск по дизайн-системе"></dialog>
+    <dialog id="artview" aria-label="Просмотр работы"></dialog>
+    <dialog id="drawer" aria-label="Разделы"></dialog>
+    <div role="status" id="toast" aria-live="polite"></div>
+    <noscript>Включите JavaScript, чтобы пользоваться библиотекой.</noscript>
+  </body>
+</html>

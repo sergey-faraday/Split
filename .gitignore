@@ -1,0 +1,19 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets never enter the repository. Only the example file is tracked.
+.env*
+!.env.example
+
+# Reports
+test-results
+playwright-report
+blob-report
+reports
+
+.DS_Store
+
+# Link of this folder to the project on Vercel
+.vercel

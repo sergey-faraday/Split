@@ -1,0 +1,11 @@
+.next
+drizzle
+pnpm-lock.yaml
+next-env.d.ts
+tests/fixtures
+playwright-report
+test-results
+reports
+public/design/js/icons.js
+public/design/css
+public/design/licenses

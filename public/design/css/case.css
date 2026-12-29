@@ -1,0 +1,45 @@
+/* The case study. Everything else on its pages comes from foundations.css. */
+.c-text{max-width:66ch;font-size:clamp(17px,1.9cqw,20px);line-height:1.5}
+.c-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:0}
+.c-facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:20px;border-radius:24px;background:var(--surface)}
+.c-facts>div:first-child{background:var(--lime)}
+.c-facts dt{font-size:15px;line-height:1.4}
+.c-facts dd{margin:0;font:850 clamp(30px,5cqw,44px)/1.05 var(--display);letter-spacing:normal;white-space:nowrap}
+.c-shots{display:grid;gap:clamp(8px,2cqw,20px)}
+.c-phone{grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(12px,4cqw,40px);border-radius:24px;background:var(--lavender)}
+.c-shots figure{display:flex;flex-direction:column;gap:10px;min-width:0}
+.c-shots img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:clamp(10px,2.4cqw,24px)}
+.c-shots figcaption{font-size:14px;line-height:1.35;font-weight:600}
+.c-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.c-table caption{padding-bottom:12px;text-align:start;color:var(--muted)}
+.c-table :is(th,td){padding:14px 12px 14px 0;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.c-table thead th{font-size:14px;font-weight:600;color:var(--muted)}
+.c-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.c-options li{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,3cqw,28px);border:1px solid var(--line);border-radius:24px}
+.c-options li:first-child{grid-column:1/-1;background:var(--lime);border-color:var(--lime)}
+.c-options small{font-size:14px;font-weight:600;color:var(--muted)}
+.c-options li:first-child small{color:var(--ink)}
+.c-options h3{margin:0;font:800 clamp(20px,2.6cqw,26px)/1.15 var(--display);letter-spacing:normal}
+.c-options li:first-child h3{font-size:clamp(26px,4.4cqw,40px)}
+.c-options p{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;max-width:66ch;margin:0;font-size:16px;line-height:1.5}
+.c-options svg{margin-top:2px}
+.c-stages{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.c-stages a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.5cqw,28px);padding:20px 0;border-bottom:1px solid var(--line)}
+.c-stages b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--lime);font:850 24px/1 var(--display);letter-spacing:normal}
+.c-stages strong{display:block;font:800 clamp(20px,3cqw,28px)/1.15 var(--display);letter-spacing:normal}
+.c-stages small{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted)}
+.c-result{padding:clamp(20px,4cqw,40px);border-radius:24px;background:var(--mint)}
+.c-result h2{margin:0 0 10px}
+.c-result p{max-width:66ch}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=reduce],[data-input=keyboard]) .c-stages :is(b,svg){transition:transform var(--duration-press) var(--ease-out)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .c-stages a:hover svg{transform:translateX(4px)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .c-stages a:hover b{transform:rotate(-8deg)}
+}
+@container (max-width:760px){
+  .c-options{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:560px){
+  .c-stages b{width:40px;height:40px;font-size:18px}
+  .c-shots figcaption{font-size:12px}
+}

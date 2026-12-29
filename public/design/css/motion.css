@@ -1,0 +1,128 @@
+/* Shared rules of motion. Load it after the tokens and the styles of components. */
+
+/* Search is intentionally instant. Open/close use the native dialog lifecycle
+   so Escape, Tab, return focus and rapid reversals do not depend on timers. */
+dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer) {
+  --mx-enter: var(--duration-modal);
+  --mx-exit: var(--duration-base);
+  --mx-curve: var(--ease-out);
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity var(--mx-exit) var(--mx-curve),
+              transform var(--mx-exit) var(--mx-curve);
+}
+dialog:where(.ds-dialog-side,.ds-dialog-bottom,.mx-sheet,#drawer) {
+  --mx-enter: var(--duration-slow);
+  --mx-exit: var(--duration-modal);
+  --mx-curve: var(--ease-drawer);
+}
+dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--mx-enter);
+}
+dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer):not([open]) {
+  pointer-events: none;
+  interactivity: inert;
+}
+dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)::backdrop {
+  opacity: 0;
+  transition: opacity var(--duration-base,200ms) var(--ease-out,ease);
+}
+dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--duration-modal,250ms);
+}
+dialog:where(.ds-dialog-side,.ds-dialog-bottom,.mx-sheet,#drawer)::backdrop {
+  transition-duration: var(--duration-modal,250ms);
+}
+dialog:where(.ds-dialog-side,.ds-dialog-bottom,.mx-sheet,#drawer)[open]::backdrop {
+  transition-duration: var(--duration-slow,360ms);
+}
+@supports (transition-behavior:allow-discrete) and (overlay:auto) {
+  dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer),
+  dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)::backdrop {
+    transition-property: opacity, transform, display, overlay;
+    transition-behavior: allow-discrete;
+  }
+}
+@starting-style {
+  dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)[open],
+  dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)[open]::backdrop { opacity:0 }
+}
+
+/* The closed transform belongs to the surface, never to its text or values. */
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=reduce]) dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview):not([open]) {transform:scale(.96)}
+  html:not([data-motion=reduce]) dialog:where(.ds-dialog-side,#drawer):not([open]) {transform:translateX(100%)}
+  html:not([data-motion=reduce]) dialog:where(.ds-dialog-bottom,.mx-sheet):not([open]) {transform:translateY(100%)}
+  @starting-style {
+    html:not([data-motion=reduce]) dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview)[open] {transform:scale(.96)}
+    html:not([data-motion=reduce]) dialog:where(.ds-dialog-side,#drawer)[open] {transform:translateX(100%)}
+    html:not([data-motion=reduce]) dialog:where(.ds-dialog-bottom,.mx-sheet)[open] {transform:translateY(100%)}
+  }
+}
+
+/* Native intrinsic measurement keeps the summary operable during a reversal.
+   Older browsers retain instant, fully keyboard-accessible details. */
+@supports selector(details::details-content) and (block-size:calc-size(auto, size)) {
+  @media (prefers-reduced-motion:no-preference) {
+    html:not([data-motion=reduce]) :is(.ds-widget,.pt-example,.pr-app) details::details-content {
+      block-size:0;
+      overflow:clip;
+      opacity:0;
+      transition: block-size var(--duration-press) var(--ease-out),
+                  opacity var(--duration-press) var(--ease-out),
+                  content-visibility var(--duration-press) allow-discrete;
+    }
+    html:not([data-motion=reduce]) :is(.ds-widget,.pt-example,.pr-app) details[open]::details-content {
+      block-size:calc-size(auto, size);
+      opacity:1;
+      transition-duration:var(--duration-base);
+    }
+  }
+}
+
+/* Preserve state cues in reduced motion. The lab can opt in to the gentler
+   version, but cannot override a system preference for less motion. */
+html[data-motion=reduce] dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer),
+html[data-motion=reduce] dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)::backdrop {
+  transition-duration:var(--duration-fast,120ms);
+}
+@media (prefers-reduced-motion:reduce) {
+  dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer),
+  dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)::backdrop {
+    transition-duration:var(--duration-fast,120ms) !important;
+  }
+}
+html[data-input=keyboard] :is(#topbar,#toast,#drawer,#artview,#finder,.article,.gallery,.direction,.foot,.ds-widget,.pt-example,.pr-app,.mx-lab),
+html[data-input=keyboard] :is(#topbar,#drawer,#artview,#finder,.article,.gallery,.direction,.foot,.ds-widget,.pt-example,.pr-app,.mx-lab) *,
+html[data-input=keyboard] :is(.ds-widget,.pt-example,.pr-app) *::before,
+html[data-input=keyboard] :is(.ds-widget,.pt-example,.pr-app) *::after,
+html[data-input=keyboard] dialog:where(.pr-dialog,.ds-dialog,.mx-dialog,#artview,#drawer)::backdrop {
+  transition-duration:0s!important;
+  transition-delay:0s!important;
+}
+html[data-input=keyboard] :is(.ds-widget,.pt-example,.pr-app) details::details-content {
+  transition-duration:0s!important;
+  transition-delay:0s!important;
+}
+
+/* In a full workspace details open at the right edge. Forms keep the
+   compact centered dialog, as do entries in the narrow phone preview. */
+@container pr (min-width:740px) {
+  dialog.pr-inspector {
+    --mx-enter:var(--duration-slow);
+    --mx-exit:var(--duration-modal);
+    --mx-curve:var(--ease-drawer);
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html:not([data-motion=reduce]) dialog.pr-inspector::backdrop { transition-duration:var(--duration-modal); }
+    html:not([data-motion=reduce]) dialog.pr-inspector[open]::backdrop { transition-duration:var(--duration-slow); }
+    html:not([data-motion=reduce]) dialog.pr-inspector:not([open]) { transform:translateX(100%); }
+    @starting-style {
+      html:not([data-motion=reduce]) dialog.pr-inspector[open] { transform:translateX(100%); }
+    }
+  }
+}
+

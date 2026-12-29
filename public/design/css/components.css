@@ -1,0 +1,468 @@
+/* Components. The styles work only inside .ds-widget and .ds-doc. */
+:is(.ds-doc,.ds-widget) {
+  --ds-ink:var(--ink,#230222);
+  --ds-lime:var(--lime,#d8fa14);
+  --ds-muted:var(--muted,#706673);
+  --ds-line:var(--line,#e6e3e6);
+  --ds-soft:var(--surface,#f5f4f2);
+  --ds-good:var(--good,#10694c);
+  --ds-bad:var(--bad,#b42337);
+  --ds-bg:#fff;
+  --ds-rose:#ffdbef;
+  --ds-purple:#e1d9ff;
+  --ds-mint:#cdf4df;
+  --ds-focus:#6738c1;
+  --ds-radius:20px;
+  font: 450 16px/1.45 var(--font,Inter,Arial,sans-serif);
+  letter-spacing:-.022em;
+  color:var(--ds-ink);
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+:is(.ds-doc,.ds-widget) *, :is(.ds-doc,.ds-widget) *::before, :is(.ds-doc,.ds-widget) *::after { box-sizing:border-box }
+:is(.ds-doc,.ds-widget) :where(button,input,select,textarea) {font:inherit;color:inherit;letter-spacing:inherit}
+:is(.ds-doc,.ds-widget) :where(button,summary,select,label:has(:is([type=radio],[type=checkbox]))) {cursor:pointer;touch-action:manipulation}
+:is(.ds-doc,.ds-widget) :where(h2,h3,h4,p,ol,ul,li,dl,dt,dd,fieldset,legend,figure,blockquote,form,button) {padding:0;margin:0;border:0}
+:is(.ds-doc,.ds-widget) :where(input,select,textarea,fieldset,button,summary) {min-width:0}
+:is(.ds-doc,.ds-widget) :where(button) {text-align:inherit;background:none}
+:is(.ds-doc,.ds-widget) :where(svg) {flex-shrink:0;vertical-align:middle}
+:is(.ds-doc,.ds-widget) :where([hidden]) {display:none!important}
+:is(.ds-doc,.ds-widget) :where(:focus-visible) {outline:3px solid var(--ds-focus);outline-offset:3px}
+.ds-doc {container:doc / inline-size}
+.ds-play {background:var(--ds-soft);padding:clamp(16px,5cqi,64px);min-height:clamp(240px,39cqi,426px);border-radius:clamp(18px,3cqi,36px);display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+.ds-widget {width:100%;container:example / inline-size}
+.ds-widget :where(.ds-form,.ds-card,.ds-shot) {margin-inline:auto;width:min(100%,456px)}
+.ds-code {border-bottom:1px solid var(--ds-line);padding-block:12px}
+.ds-code-head,.ds-split,.ds-row {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.ds-split,.ds-code-head {justify-content:space-between}
+.ds-code-head {gap:4px}
+.ds-code-head button {display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:680;min-height:44px;padding:0 12px;border-radius:24px;line-height:1.2}
+.ds-code-head button[aria-expanded=true] svg {transform:rotate(180deg)}
+.ds-source {max-height:380px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace;margin:10px 0;padding:20px;border-radius:16px;background:#230222;color:white;tab-size:2}
+.ds-rules {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 40px;margin:32px 0}
+.ds-rules h3 {font-size:21px;line-height:1.15;letter-spacing:-.02em;font-weight:760;margin:0 0 10px}
+.ds-rules p {color:var(--ds-muted);font-size:16px;line-height:1.5;margin:0}
+.ds-stack {display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-content:start}
+.ds-tight {gap:8px}
+.ds-center {text-align:center;justify-content:center;justify-items:center}
+.ds-row>* {min-width:0;max-width:100%}
+.ds-widget .ds-heading {font-size:clamp(23px,4.5cqi,32px);font-weight:790;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.ds-widget .ds-title {font-weight:715;line-height:1.3;letter-spacing:-.03em;font-size:17px}
+.ds-widget :is(.ds-help,.ds-note,.ds-error) {font-size:14px;line-height:1.42;font-weight:480;letter-spacing:-.01em;color:var(--ds-muted)}
+.ds-widget .ds-error {color:var(--ds-bad)}
+.ds-widget .ds-note {text-align:center;min-height:1.43em}
+.ds-widget :is(.ds-note,.ds-center p) {text-wrap:balance}
+.ds-widget .ds-money {font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-weight:750;line-height:1.13;letter-spacing:-.02em}
+.ds-widget .ds-amount {font-size:clamp(30px,7cqi,50px)}
+.ds-widget .ds-btn {appearance:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:9px;border-radius:999px;padding:12px 23px;min-height:50px;border:0;font-size:16px;font-weight:700;letter-spacing:-.023em;line-height:1.25;color:var(--ds-ink);--ds-button-bg:var(--ds-lime);background:var(--ds-button-bg);max-width:100%;text-decoration:none;vertical-align:middle}
+.ds-widget .ds-btn-soft {--ds-button-bg:#eeeaef}
+.ds-widget .ds-btn-dark {color:white;--ds-button-bg:var(--ds-ink)}
+.ds-widget .ds-btn-plain {--ds-button-bg:transparent}
+.ds-widget .ds-btn-bad {--ds-button-bg:var(--ds-bad);color:#fff}
+.ds-widget .ds-btn-sm {min-height:44px;font-size:14px;padding:9px 17px}
+.ds-widget .ds-btn-lg {min-height:58px;font-size:18px;padding:14px 27px}
+.ds-widget .ds-icon-btn {width:46px;min-width:46px;height:46px;min-height:46px;padding:0;gap:0;flex-shrink:0}
+.ds-widget .ds-icon-btn[aria-pressed=true] {--ds-button-bg:var(--ds-lime);color:var(--ds-ink)}
+.ds-widget .ds-btn:active:not(:disabled,[aria-disabled=true]) {background-color:color-mix(in srgb,var(--ds-button-bg),black 13%)}
+@media (hover:hover) and (pointer:fine) {
+  .ds-code-head button:hover {background:var(--ds-soft)}
+  .ds-widget .ds-btn:hover:not(:active,:disabled,[aria-disabled=true]) {background-color:color-mix(in srgb,var(--ds-button-bg),var(--ds-ink) 8%)}
+  .ds-widget .ds-btn-dark:hover:not(:active,:disabled,[aria-disabled=true]) {background-color:#4d294d}
+  .ds-widget .ds-link:hover {text-decoration-thickness:3px}
+  .ds-widget .ds-file:hover {background:#f6fbe4}
+  .ds-widget .ds-chip:hover {box-shadow:inset 0 0 0 1px var(--ds-ink)}
+  .ds-widget .ds-item:where(a,button,label):hover {background:var(--ds-soft)}
+  .ds-widget .ds-calendar button:hover {box-shadow:inset 0 0 0 2px var(--ds-ink)}
+  .ds-widget .ds-orb:hover {text-decoration:underline;text-underline-offset:3px}
+}
+.ds-widget .ds-btn:disabled,.ds-widget .ds-btn[aria-disabled=true]:not([aria-busy=true]) {cursor:not-allowed;background:#e8e5e8;color:#685e68}
+.ds-widget .ds-btn[aria-busy=true] {cursor:progress}
+.ds-widget .ds-link {display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;color:inherit;font-weight:690}
+.ds-widget .ds-label {font-size:15px;font-weight:670;display:block;margin-bottom:7px}
+.ds-field {display:block;min-width:0}
+.ds-field :is(.ds-error,.ds-help) {margin-top:6px}
+.ds-widget .ds-input {display:flex;align-items:center;gap:10px;padding:0 15px;background:var(--ds-bg);border:1px solid #928593;border-radius:14px;min-height:56px;width:100%}
+.ds-widget .ds-input:focus-within {border-color:var(--ds-ink);box-shadow:inset 0 0 0 1px var(--ds-ink)}
+.ds-widget .ds-input:has([aria-invalid=true]) {border-color:var(--ds-bad);box-shadow:inset 0 0 0 1px var(--ds-bad)}
+.ds-widget .ds-input:has(:disabled) {background:#eae8ea;cursor:not-allowed;border-color:transparent}
+.ds-widget .ds-input :where(input,select,textarea) {font-size:16px;background:transparent;border:0;outline:none;padding:13px 0;margin:0;width:100%;min-width:0;flex:1;box-shadow:none;border-radius:0}
+.ds-widget .ds-input ::placeholder {color:var(--ds-muted);opacity:1}
+.ds-widget .ds-input textarea {resize:vertical;min-height:96px}
+.ds-widget .ds-input select {appearance:none}
+.ds-widget .ds-input:has(select) {padding-inline:0;position:relative}
+.ds-widget .ds-input select {padding:14px 44px 14px 15px}
+.ds-widget .ds-input select+svg {position:absolute;right:15px;pointer-events:none}
+.ds-widget .ds-input .ds-icon-btn {width:44px;min-width:44px;min-height:44px;height:44px;margin-right:-9px}
+.ds-widget .ds-input input[type=date] {appearance:none;min-height:50px}
+.ds-widget .ds-input input[type=search]::-webkit-search-cancel-button {appearance:none}
+.ds-widget .ds-input .ds-num {font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.035em;font-weight:630}
+.ds-widget .ds-input .ds-num.ds-big {font-size:clamp(26px,8cqi,52px);letter-spacing:-.02em;font-weight:775;line-height:1.15}
+.ds-widget .ds-unit {padding:5px 12px;background:#edf2d8;border-radius:999px;font-size:16px;font-weight:680}
+.ds-widget .ds-date {display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:9px}
+.ds-widget .ds-date .ds-input {padding-inline:4px}
+.ds-widget .ds-date input {text-align:center}
+.ds-widget .ds-file {position:relative;border-radius:20px;background:#fff;padding:24px;border:1.5px dashed #928593;display:grid;gap:5px;justify-items:center;text-align:center}
+.ds-widget .ds-file input {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.ds-widget .ds-file:focus-within {outline:3px solid var(--ds-focus);outline-offset:4px}
+.ds-widget .ds-file.ds-compact {grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:15px;border-style:solid;align-items:center;text-align:left;justify-items:start}
+.ds-widget .ds-check {appearance:none;display:inline-grid;place-content:center;flex:none;position:relative;cursor:pointer;width:24px;height:24px;border:2px solid #867586;background:#fff;border-radius:7px;margin:0}
+.ds-widget .ds-check:checked,.ds-widget .ds-check:indeterminate {background:var(--ds-ink);border-color:var(--ds-ink)}
+.ds-widget .ds-check::before {content:"";opacity:0;transition:opacity var(--duration-fast) ease}
+.ds-widget .ds-check[type=checkbox]:not(:indeterminate)::before {border-bottom:2.5px solid #fff;border-left:2.5px solid #fff;transform:translateY(-2px) rotate(-45deg);width:12px;height:7px}
+.ds-widget .ds-check:is(:checked,:indeterminate)::before {opacity:1}
+.ds-widget .ds-check:indeterminate::before {content:"";background:white;width:12px;height:2px}
+.ds-widget .ds-check[type=radio] {border-radius:50%}
+.ds-widget .ds-check[type=radio]::before {background:white;border-radius:50%;width:9px;height:9px}
+.ds-widget .ds-toggle {appearance:none;flex:none;position:relative;cursor:pointer;width:48px;height:28px;border-radius:30px;background:#867586;margin:0;transition:background-color var(--duration-press) ease}
+.ds-widget .ds-toggle::before {content:"";position:absolute;inset:4px auto auto 4px;width:20px;height:20px;border-radius:50%;background:white;transition:background-color var(--duration-press) ease}
+.ds-widget .ds-toggle:checked {background:var(--ds-ink)}
+.ds-widget .ds-toggle:checked::before {transform:translateX(100%);background:var(--ds-lime)}
+.ds-widget .ds-segments {display:flex;gap:4px;flex-wrap:wrap;background:#e9e5e9;padding:4px;border-radius:28px}
+.ds-widget .ds-segments label {flex:1 1 auto;position:relative}
+.ds-widget .ds-segments input {position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ds-widget .ds-segments span {display:grid;place-items:center;min-height:44px;padding:8px 14px;border-radius:24px;font-size:15px;font-weight:630;text-align:center}
+.ds-widget .ds-segments input:checked+span {background:white;box-shadow:0 2px 5px #23022212}
+.ds-widget .ds-segments input:focus-visible+span {outline:3px solid var(--ds-focus)}
+.ds-widget .ds-chip {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 15px;background:white;border:1px solid #b7abb7;border-radius:30px;font-size:14px;font-weight:670}
+.ds-widget .ds-chip[aria-pressed=true] {color:#fff;background:var(--ds-ink);border-color:transparent}
+.ds-widget .ds-list {list-style:none;display:grid;grid-template-columns:minmax(0,1fr)}
+.ds-widget .ds-list>*+* {border-top:1px solid var(--ds-line)}
+.ds-widget .ds-item {display:flex;width:100%;align-items:center;gap:14px;min-height:58px;padding:12px 0;background:transparent;color:inherit;text-decoration:none}
+.ds-widget .ds-item:first-child:not(:only-child) {padding-top:4px}
+.ds-widget .ds-item:last-child:not(:only-child) {padding-bottom:4px}
+.ds-widget .ds-grow {min-width:0;flex:1 1 0;display:grid;gap:3px}
+.ds-widget .ds-avatar {display:inline-grid;place-items:center;color:var(--ds-ink);flex-shrink:0;width:46px;height:46px;font-size:17px;font-weight:720;background:var(--ds-purple);border-radius:50%;line-height:1}
+.ds-widget .ds-avatar-lg {width:72px;height:72px;font-size:28px}
+.ds-widget .ds-avatar-sm {width:32px;height:32px;font-size:13px}
+.ds-widget .ds-avatar-mint {background:var(--ds-mint)}
+.ds-widget .ds-avatar-lime {background:var(--ds-lime)}
+.ds-widget .ds-avatar-rose {background:var(--ds-rose)}
+.ds-widget .ds-faces {display:flex;padding-left:8px}
+.ds-widget .ds-faces>* {margin-left:-8px;box-shadow:0 0 0 3px #fff}
+.ds-widget .ds-tag {display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-size:13px;font-weight:670;letter-spacing:-.01em;line-height:1.3;padding:6px 10px;background:var(--ds-soft);color:var(--ds-ink)}
+.ds-widget .ds-card {border-radius:24px;background:var(--ds-bg);padding:clamp(16px,4cqi,30px)}
+.ds-widget .ds-hero {background:var(--ds-lime);padding:clamp(20px,5cqi,36px);border-radius:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:start}
+.ds-widget .ds-dark {background:var(--ds-ink);color:#fff}
+.ds-widget .ds-pink {background:var(--ds-rose)}
+.ds-widget .ds-promo {overflow:hidden;background:var(--ds-bg);border-radius:28px}
+.ds-widget .ds-promo img {width:100%;height:210px;object-fit:cover;display:block}
+.ds-widget .ds-rule {border:none;height:1px;background:var(--ds-line);width:100%;margin-block:10px}
+.ds-widget .ds-details {border-bottom:1px solid var(--ds-line)}
+.ds-widget .ds-details summary {display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:54px;list-style:none;font-weight:690;line-height:1.3;padding:12px 0}
+.ds-widget .ds-details summary::-webkit-details-marker {display:none}
+.ds-widget .ds-details[open] summary svg {transform:rotate(180deg)}
+.ds-widget .ds-details p {color:var(--ds-muted);padding:0 26px 20px 0}
+.ds-widget .ds-def {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;font-size:15px}
+.ds-widget .ds-def dt {color:var(--ds-muted)}
+.ds-widget .ds-def dd {text-align:right;font-weight:675;font-variant-numeric:tabular-nums}
+.ds-widget .ds-table {width:100%;border-collapse:collapse;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ds-widget .ds-table caption {text-align:left;font-size:22px;line-height:1.2;margin-bottom:20px;font-weight:760;letter-spacing:-.04em}
+.ds-widget .ds-table :is(th,td) {padding:16px 10px;text-align:right;border-bottom:1px solid var(--ds-line);font-size:16px}
+.ds-widget .ds-table th:first-child {text-align:left}
+.ds-widget .ds-table thead th {font-size:14px;font-weight:560;color:var(--ds-muted)}
+.ds-widget .ds-table tfoot :is(th,td) {font-weight:730;border:0}
+.ds-widget .ds-table-wrap {max-width:100%;width:100%}
+.ds-widget .ds-good {color:var(--ds-good)}
+.ds-widget .ds-bad {color:var(--ds-bad)}
+.ds-widget .ds-tabs {position:relative;display:flex;gap:16px;border-bottom:1px solid var(--ds-line);flex-wrap:wrap}
+.ds-widget .ds-tabs button {color:var(--ds-muted);font-weight:650;padding:12px 3px;border-bottom:3px solid transparent}
+.ds-widget .ds-tabs button[aria-selected=true] {color:var(--ds-ink);border-color:var(--ds-ink)}
+.ds-widget .ds-popover {position:relative}
+.ds-widget .ds-bubble {display:block;max-width:100%;padding:16px 20px;background:var(--ds-ink);border-radius:18px;color:white}
+.ds-widget .ds-alert {display:flex;align-items:flex-start;gap:12px;max-width:100%;width:100%;padding:18px;border-radius:18px;background:#e8e2fd;color:var(--ds-ink)}
+.ds-widget .ds-alert .ds-icon-btn {margin:-10px -10px -10px 0}
+.ds-widget .ds-tone-success {background:#d5f5e1;color:#164b37}
+.ds-widget .ds-tone-error {background:#ffdce2;color:#811e2e}
+.ds-widget .ds-tone-caution {background:#ffedc5;color:#643900}
+.ds-widget .ds-tone-info {background:#e8e2fd;color:#381c70}
+.ds-widget .ds-alert p {font-size:15px;line-height:1.43}
+.ds-widget .ds-banner {border-radius:0;align-items:center}
+.ds-widget .ds-snackbar {display:flex;align-items:center;flex-wrap:wrap;color:#fff;background:var(--ds-ink);justify-content:space-between;gap:8px;padding:12px 18px;border-radius:18px}
+.ds-widget .ds-snackbar .ds-link {color:var(--ds-lime);min-height:44px}
+.ds-widget .ds-dialog {color:var(--ds-ink);background:#fff;border:none;border-radius:28px;max-height:calc(100dvh - 32px);width:min(480px,100vw - 32px);max-width:none;position:fixed;inset:0;margin:auto;padding:clamp(20px,5vw,40px);overscroll-behavior:contain;box-shadow:0 30px 70px #23022220}
+.ds-widget .ds-dialog::backdrop {background:#16071680}
+.ds-widget .ds-dialog .ds-heading {font-size:28px}
+.ds-widget .ds-dialog-bottom {max-width:640px;width:100%;margin:auto auto 0;border-radius:28px 28px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.ds-widget .ds-dialog-side {margin:0 0 0 auto;height:100dvh;max-height:none;width:min(470px,100%);border-radius:0}
+.ds-widget .ds-progress {display:block;appearance:none;border:none;overflow:hidden;background:#e6e2e7;border-radius:20px;width:100%;height:12px;color:var(--ds-ink);accent-color:var(--ds-ink)}
+.ds-widget .ds-progress::-webkit-progress-bar {border-radius:20px;background:#e6e2e7}
+.ds-widget .ds-progress::-webkit-progress-value {border-radius:20px;background:var(--ds-ink)}
+.ds-widget .ds-progress::-moz-progress-bar {border-radius:20px;background:var(--ds-ink)}
+.ds-widget .ds-spinner {display:inline-block;vertical-align:middle;flex-shrink:0;width:21px;aspect-ratio:1;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:ds-spin .7s linear infinite}
+.ds-widget .ds-spin-lg {width:48px;border-width:6px}
+.ds-widget .ds-skeleton {display:block;height:14px;width:100%;background:#e9e5ea;border-radius:12px;animation:ds-pulse 1.2s ease-in-out infinite alternate}
+.ds-widget .ds-skeleton.ds-avatar {height:46px;width:46px;border-radius:50%}
+.ds-widget .ds-skeleton-short {width:60%;height:11px}
+.ds-widget .ds-media {display:grid;position:relative;overflow:hidden;width:100%;aspect-ratio:16/10;place-items:center;border-radius:24px;background:var(--ds-ink)}
+.ds-widget .ds-media button {position:absolute;bottom:14px;right:14px}
+.ds-widget .ds-media img {height:45%;width:45%;animation:ds-turn 8s linear infinite;filter:brightness(0) invert(1)}
+.ds-widget .ds-media[data-paused=true] img {animation-play-state:paused}
+.ds-widget .ds-ratio {width:100%;max-width:370px;border-radius:20px;overflow:hidden}
+.ds-widget .ds-ratio img {display:block;width:100%;height:100%;object-fit:cover}
+.ds-widget .ds-step {counter-reset:ds-step;list-style:none}
+.ds-widget .ds-step li {display:flex;align-items:flex-start;gap:16px;line-height:1.42}
+.ds-widget .ds-step li::before {counter-increment:ds-step;content:counter(ds-step);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ds-lime);font-weight:760;flex:none}
+.ds-widget .ds-calendar {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.ds-widget .ds-calendar>* {min-height:40px;display:grid;place-items:center;font-size:14px;border-radius:16px}
+.ds-widget .ds-calendar [aria-pressed=true] {background:var(--ds-lime);font-weight:750}
+.ds-widget .ds-calendar span {color:var(--ds-muted);min-height:28px;font-size:13px}
+@keyframes ds-spin {to{transform:rotate(360deg)}}
+@keyframes ds-pulse {to{opacity:.42}}
+@keyframes ds-turn {to{transform:rotate(360deg)}}
+@container example (max-width:590px) {
+ .ds-widget .ds-table {display:block}
+ .ds-widget .ds-table caption {display:block}
+ .ds-widget .ds-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ds-widget .ds-table :is(tbody,tfoot) {display:grid;grid-template-columns:minmax(0,1fr)}
+ .ds-widget .ds-table tr {display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--ds-line);padding-block:14px}
+ .ds-widget .ds-table :is(th,td) {display:flex;justify-content:space-between;font-size:15px;padding:0;border:none}
+ .ds-widget .ds-table td::before {content:attr(data-label);font-weight:540;color:var(--ds-muted)}
+}
+@container example (max-width:350px) {
+ .ds-widget .ds-item {gap:8px}
+ .ds-widget .ds-item .ds-title {font-size:15px}
+ .ds-widget .ds-avatar {width:38px;height:38px;font-size:15px}
+ .ds-widget .ds-avatar-lg {width:56px;height:56px;font-size:21px}
+ .ds-widget .ds-avatar-sm {width:30px;height:30px;font-size:13px}
+ .ds-widget .ds-item .ds-btn-sm {padding-inline:11px}
+ .ds-widget .ds-tabs {gap:10px;font-size:14px}
+ .ds-widget .ds-card {padding:16px}
+ .ds-widget .ds-calendar {gap:1px}
+ .ds-widget .ds-calendar>* {font-size:13px}
+ .ds-widget .ds-def {gap:12px;font-size:14px}
+ .ds-widget .ds-segments span {padding-inline:10px}
+}
+@media (forced-colors:active){
+ .ds-widget .ds-btn,.ds-widget .ds-toggle {border:2px solid ButtonText}
+ .ds-widget :is(.ds-toggle,.ds-check) {appearance:auto}
+}
+.ds-widget .ds-orb {display:grid;justify-items:center;gap:9px;padding:5px 8px;color:var(--ds-ink);font-size:14px;line-height:1.2;font-weight:650;text-decoration:none;border-radius:16px}
+.ds-widget .ds-heading,.ds-rules h3 {font-family:var(--display,var(--font,Inter,Arial,sans-serif))}
+.ds-widget .ds-money {white-space:nowrap}
+.ds-widget .ds-calendar + .ds-note {font-variant-numeric:tabular-nums}
+.ds-widget .ds-row:has(>input[type=checkbox]) {min-height:44px}
+.ds-widget fieldset legend {margin-bottom:10px}
+.ds-widget .ds-item .ds-money {flex:none}
+.ds-widget .ds-label .ds-help {font-weight:500}
+.ds-widget .ds-dialog :is(form,fieldset) {max-width:100%}
+.ds-widget .ds-item a.ds-btn {text-decoration:none}
+.ds-widget .ds-dialog::backdrop {backdrop-filter:blur(4px)}
+@container example (max-width:335px) {
+  .ds-widget .ds-avatar:not(.ds-avatar-lg) {flex-shrink:0}
+  .ds-widget .ds-item:has(.ds-money)>.ds-avatar {display:none}
+  .ds-widget .ds-alert {padding:14px;gap:8px}
+  .ds-widget .ds-split {gap:6px}
+  .ds-widget .ds-title {font-size:16px}
+  .ds-widget .ds-help {font-size:13px}
+}
+.ds-code-actions {display:flex;gap:2px;flex-wrap:wrap;max-width:100%;align-items:center}
+.ds-code-actions [data-restore] {width:44px;justify-content:center;padding:0}
+.ds-custom {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;padding-top:20px}
+.ds-custom label {display:grid;gap:7px;min-width:0;font-size:14px;font-weight:650}
+.ds-custom select {max-width:100%;width:100%;min-height:46px;border-radius:14px;border:1px solid #938497;background:var(--ds-bg);font-weight:510;font-size:16px;padding:8px 12px}
+.ds-widget .ds-num[readonly] {cursor:default}
+@container doc (max-width:400px) {
+  .ds-code-head {align-items:center;justify-content:space-between}
+  .ds-code-head button {font-size:13px;padding-inline:6px;gap:4px}
+  .ds-code-actions {margin-inline-start:auto}
+  .ds-code-actions [data-restore] {width:40px;padding:0}
+}
+
+/* Keep the trigger stable when its panel changes, including on a quick reversal. */
+.ds-play:has(.ds-tabs,.ds-segments,.ds-details) {align-items:start}
+.ds-widget .ds-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ds-widget :is([data-panel],.ds-snackbar) {
+  transition-property:opacity;
+  transition-duration:var(--duration-fast);
+  transition-timing-function:var(--ease-out);
+}
+.ds-widget :is([data-panel],.ds-snackbar)[inert] {opacity:0;visibility:hidden;pointer-events:none;transition-property:opacity,visibility}
+.ds-widget [data-panel] {transform-origin:top center}
+.ds-widget .ds-menu-head {position:relative;display:flex;gap:12px;align-items:center}
+.ds-widget .ds-menu-head .ds-title {display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ds-widget .ds-menu-head:not([data-favorite]) .ds-title svg {display:none}
+.ds-widget .ds-menu-head[data-favorite] :is(.ds-title,.ds-menu button) svg {fill:currentColor}
+.ds-widget .ds-menu-head [aria-expanded=true] {--ds-button-bg:var(--ds-ink);color:var(--ds-lime)}
+.ds-widget .ds-menu-total {border-top:1px solid var(--ds-line);padding-top:18px}
+.ds-widget .ds-menu-total .ds-heading {margin-top:4px;font-variant-numeric:tabular-nums}
+.ds-widget .ds-menu {
+  position:absolute;z-index:2;inset:calc(100% + 8px) 0 auto auto;
+  width:min(268px,100%);overflow-y:auto;overscroll-behavior:contain;
+  padding:6px;background:var(--ds-bg);border:1px solid var(--ds-line);border-radius:var(--ds-radius);
+  box-shadow:var(--shadow-popover),var(--shadow-card);transform-origin:calc(100% - 23px) top;
+}
+.ds-widget .ds-menu[data-above] {top:auto;bottom:calc(100% + 8px);transform-origin:calc(100% - 23px) bottom}
+.ds-widget .ds-menu [role=menuitem] {
+  display:flex;align-items:center;gap:12px;min-height:48px;width:100%;padding:10px 12px;
+  font:600 15px/1.35 var(--font);letter-spacing:-.015em;text-decoration:none;color:inherit;
+  border-radius:14px;outline-offset:-3px;transition:background-color var(--duration-fast) ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .ds-widget .ds-menu [role=menuitem]:hover {background:var(--ds-soft)}
+}
+.ds-widget .ds-menu [role=menuitem]:focus-visible {background:var(--ds-soft)}
+.ds-widget .ds-menu [role=menuitem]:active {background:var(--ds-purple)}
+@container example (max-width:255px) {
+  .ds-widget .ds-menu-head {gap:8px}
+  .ds-widget .ds-menu-head>.ds-avatar {display:none}
+  .ds-widget .ds-menu [role=menuitem] {gap:8px;padding-inline:8px}
+}
+.ds-widget .ds-item .ds-btn[data-open] {min-inline-size:min(50%,6.5em)}
+.ds-widget .ds-shot:has(.ds-snackbar) {overflow:clip;overflow-clip-margin:6px}
+
+/* The native progress element remains available to assistive technology. */
+.ds-widget .ds-meter {position:relative;border-radius:20px;overflow:hidden;background:#e6e2e7}
+.ds-widget .ds-meter>span {position:absolute;inset:0;background:var(--ds-ink);border-radius:inherit}
+@media (forced-colors:none) {
+  .ds-widget .ds-meter progress {opacity:0}
+}
+@media (forced-colors:active) {
+  .ds-widget .ds-meter>span {display:none}
+}
+
+.ds-widget .ds-tab-marker {position:absolute;inset:0 auto auto 0;width:1px;height:3px;transform-origin:left center;background:var(--ds-ink);pointer-events:none}
+.ds-widget .ds-tabs[data-indicator] [aria-selected=true] {border-color:transparent}
+@media (forced-colors:active) {
+  .ds-widget .ds-tab-marker {background:Highlight}
+  .ds-widget .ds-segments input:checked+span {outline:2px solid Highlight}
+}
+
+/* Equal grid tracks let one pill follow both two- and three-way choices.
+   When labels need to wrap onto new rows, keep the native checked background. */
+@supports selector(:has(input:checked)) {
+  @container example (min-width:240px) {
+    .ds-widget .ds-segments {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;max-width:100%;min-width:0}
+    .ds-widget .ds-segments::before {content:"";grid-area:1/1/2/2;position:absolute;inset:0;background:white;border-radius:24px;box-shadow:0 2px 5px #23022212;pointer-events:none}
+    .ds-widget .ds-segments:has(>label:nth-child(2) input:checked)::before {transform:translateX(calc(100% + 4px))}
+    .ds-widget .ds-segments:has(>label:nth-child(3) input:checked)::before {transform:translateX(calc(200% + 8px))}
+    .ds-widget .ds-segments input:checked+span {background:transparent;box-shadow:none}
+  }
+}
+
+.ds-widget :is(.ds-btn,.ds-chip,.ds-check),.ds-code-head button {
+  transition:color var(--duration-fast) ease,background-color var(--duration-fast) ease,border-color var(--duration-fast) ease;
+}
+.ds-widget :is(.ds-item,.ds-file) {transition:background-color var(--duration-fast) ease}
+.ds-widget .ds-tabs button {transition:color var(--duration-fast) ease}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=reduce]) :is(.ds-widget :is(.ds-btn,.ds-chip,.ds-check),.ds-code-head button) {
+    transition:color var(--duration-fast) ease,background-color var(--duration-fast) ease,
+               border-color var(--duration-fast) ease,transform var(--duration-press) var(--ease-out);
+  }
+  html:not([data-motion=reduce],[data-input=keyboard]) :is(.ds-widget :is(.ds-btn,.ds-chip,.ds-check),.ds-code-head button):active:not(:disabled,[aria-disabled=true]) {transform:scale(.97)}
+  html:not([data-motion=reduce]) .ds-widget .ds-toggle::before {transition:transform var(--duration-base) var(--ease-in-out),background-color var(--duration-press) ease}
+  html:not([data-motion=reduce]) .ds-widget :is(.ds-tab-marker.is-moving,.ds-details summary svg),
+  html:not([data-motion=reduce]) .ds-widget .ds-segments::before,
+  html:not([data-motion=reduce]) .ds-code-head button[aria-expanded] svg {transition:transform var(--duration-base) var(--ease-in-out)}
+  html:not([data-motion=reduce]) .ds-widget .ds-meter>span {transition:transform var(--duration-base) linear}
+  html:not([data-motion=reduce]) .ds-widget :is([data-panel],.ds-snackbar) {transition-property:opacity,transform;transition-duration:var(--duration-popover)}
+  html:not([data-motion=reduce]) .ds-widget :is([data-panel],.ds-snackbar)[inert] {transition-property:opacity,transform,visibility}
+  html:not([data-motion=reduce]) .ds-widget [data-panel][inert] {transform:scale(.95);transition-duration:var(--duration-press)}
+  html:not([data-motion=reduce]) .ds-widget .ds-snackbar {transition-duration:var(--duration-modal);transition-timing-function:ease}
+  html:not([data-motion=reduce]) .ds-widget .ds-snackbar[inert] {transform:translateY(100%);transition-duration:var(--duration-base)}
+}
+html[data-motion=reduce] .ds-widget :is(.ds-spinner,.ds-skeleton) {animation:none}
+@media (prefers-reduced-motion:reduce) {
+  .ds-widget :is(.ds-spinner,.ds-skeleton) {animation:none}
+}
+
+/* Context and state share the button's footprint. Both symbols stay mounted
+   so a second click can reverse the transition without losing focus. */
+.ds-widget .ds-symbol {display:inline-grid;place-items:center;flex:none}
+.ds-widget .ds-symbol svg {grid-area:1/1;transition:opacity var(--duration-fast) ease}
+.ds-widget button:not([data-swapped]) .ds-symbol svg:last-child,
+.ds-widget [data-swapped] .ds-symbol svg:first-child {opacity:0}
+.ds-widget .ds-hint {display:inline-flex;position:relative;flex:none}
+.ds-widget .ds-hint button svg {fill:transparent;transition:fill var(--duration-fast) ease}
+.ds-widget .ds-hint button[aria-pressed=true] svg {fill:currentColor}
+.ds-widget .ds-tip {
+  display:grid;position:absolute;inset:auto 0 100% auto;z-index:1;
+  width:max-content;max-width:min(220px,85cqi);padding-bottom:7px;
+  font-size:14px;font-weight:570;line-height:1.35;text-align:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity var(--duration-fast) var(--ease-out),visibility var(--duration-fast);
+  transform-origin:calc(100% - 23px) bottom;
+}
+.ds-widget .ds-tip span {background:var(--ds-ink);color:white;padding:8px 12px;border-radius:12px}
+.ds-widget [aria-pressed=true]+.ds-tip span:first-child,
+.ds-widget [aria-pressed=false]+.ds-tip span:last-child {display:none}
+.ds-widget .ds-hint:not([data-dismissed]) button:focus-visible+.ds-tip {
+  visibility:visible;opacity:1;pointer-events:auto;transform:none;
+}
+
+/* The table always shows exact values. Colour links each cell to its headers. */
+.ds-play:has(.ds-person) {align-items:start}
+.ds-widget .ds-table :is(th,td),.ds-widget .ds-balance-info {transition:background-color var(--duration-fast) ease,color var(--duration-fast) ease}
+.ds-widget .ds-person {display:inline-flex;gap:5px;align-items:center;min-height:44px;font-weight:680;border-radius:6px}
+.ds-widget .ds-person[aria-pressed=true] svg {transform:rotate(180deg)}
+.ds-widget .ds-balance-info {padding:14px 16px;border-radius:15px;background:var(--ds-soft);font-size:15px;min-height:calc(2.9em + 28px)}
+.ds-widget .ds-balance-info[data-selected] {background:var(--ds-purple)}
+@container example (min-width:591px) {
+  .ds-widget .ds-person {margin-block:-10px}
+  .ds-widget .ds-table tbody tr:has([aria-pressed=true]) :is(td,th) {background:var(--ds-purple)}
+  @media (hover:hover) and (pointer:fine) {
+    .ds-widget .ds-table tbody tr:where(:not(:has([aria-pressed=true]))):hover :is(th,td) {background:var(--ds-soft)}
+    .ds-widget .ds-table tbody tr:hover th,
+    .ds-widget .ds-table tbody tr td:hover,
+    .ds-widget .ds-table:has(tbody td:nth-child(2):hover) thead th:nth-child(2),
+    .ds-widget .ds-table:has(tbody td:nth-child(3):hover) thead th:nth-child(3),
+    .ds-widget .ds-table:has(tbody td:nth-child(4):hover) thead th:nth-child(4),
+    .ds-widget .ds-table:has(tbody td:nth-child(5):hover) thead th:nth-child(5) {color:var(--ds-ink);background:var(--ds-lime)}
+  }
+}
+@container example (max-width:590px) {
+  .ds-widget .ds-person {padding:0 8px;border-radius:12px}
+  .ds-widget .ds-person[aria-pressed=true] {background:var(--ds-purple)}
+}
+
+/* Crossfade only the pictures. Names, amounts and the live count switch immediately. */
+.ds-widget .ds-crop {overflow:hidden}
+.ds-widget .ds-deck {display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;background:var(--ds-bg);border-radius:28px}
+.ds-widget .ds-deck .ds-promo {grid-area:1/1;background:transparent}
+.ds-widget .ds-deck img {transition:opacity var(--duration-press) var(--ease-out)}
+.ds-widget .ds-deck [aria-hidden=true] {pointer-events:none;user-select:none}
+.ds-widget .ds-deck [aria-hidden=true] img {opacity:0}
+.ds-widget .ds-deck [aria-hidden=true] .ds-stack {visibility:hidden}
+.ds-widget .ds-carousel-controls [role=status] {text-align:center;flex:1;min-width:0;font-variant-numeric:tabular-nums}
+
+@media (hover:hover) and (pointer:fine) {
+  html:not([data-input=keyboard]) .ds-widget .ds-hint:not([data-dismissed]):hover button:enabled+.ds-tip {
+    visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:var(--duration-base);
+  }
+  .ds-widget .ds-person:hover {text-decoration:underline;text-underline-offset:3px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-symbol svg {
+    transition:transform var(--duration-press) var(--ease-out),opacity var(--duration-fast) ease;
+  }
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget button:not([data-swapped]) .ds-symbol svg:last-child {transform:rotate(-14deg) scale(.94)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget [data-swapped] .ds-symbol svg:first-child {transform:rotate(14deg) scale(.94)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-hint button svg {
+    transition:fill var(--duration-fast) ease,transform var(--duration-base) var(--ease-out);
+  }
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-hint [aria-pressed=true] svg {transform:scale(1.1)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-person svg {transition:transform var(--duration-base) var(--ease-in-out)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-deck img {
+    transition:opacity var(--duration-press) var(--ease-out),transform var(--duration-modal) var(--ease-out);
+  }
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-deck [aria-hidden=true][data-side=left] img {transform:translateX(-7%)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-deck [aria-hidden=true][data-side=right] img {transform:translateX(7%)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-tip {
+    transform:translateY(4px) scale(.96);
+    transition:opacity var(--duration-press) var(--ease-out),transform var(--duration-press) var(--ease-out),visibility var(--duration-press);
+  }
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget :is(.ds-orb .ds-avatar,.ds-faces .ds-avatar,a.ds-link svg,a.ds-item>svg,a.ds-btn>svg,.ds-carousel-controls svg,.ds-crop img),
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-code-actions [data-restore] svg {transition:transform var(--duration-base) var(--ease-out)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-orb:hover .ds-avatar {transform:translateY(-3px)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-orb:active .ds-avatar {transform:scale(.97)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-hero:hover .ds-faces span:first-child {transform:translateX(-20%) rotate(-6deg)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-hero:hover .ds-faces span:nth-child(2) {transform:translate(-10%,-6%)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-promo:hover .ds-crop img {transform:scale(1.035)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget a.ds-link:hover svg {transform:translate(2px,-2px)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget :is(a.ds-item,a.ds-btn):hover>svg,
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-carousel-controls button:last-child:hover svg {transform:translateX(3px)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-widget .ds-carousel-controls button:first-child:hover svg {transform:translateX(-3px)}
+  html:not([data-motion=reduce],[data-input=keyboard]) .ds-code-actions [data-restore]:hover svg {transform:rotate(-30deg)}
+}

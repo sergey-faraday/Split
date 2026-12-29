@@ -1,0 +1,95 @@
+/* Design tokens of the guide. The same values are in tokens.json: tests/unit/guide.test.ts compares them. */
+:root {
+  /* color */
+  --ink: #230222;
+  --lime: #D8FA14;
+  --white: #FFFFFF;
+  --surface: #F5F4F2;
+  --muted: #706673;
+  --line: #E6E3E6;
+  --good: #10694C;
+  --bad: #B42337;
+  --focus: #6738C1;
+  --lilac: #C7ADFF;
+  --pink: #FF9AD6;
+  --orange: #FF6F3D;
+  --mint: #CDF4DF;
+  --rose: #FFDBEF;
+  --lavender: #E1D9FF;
+
+  /* font */
+  --font: "Inter Variable", Inter, Arial, sans-serif;
+  --display: "Onest Variable", "Inter Variable", Arial, sans-serif;
+
+  /* type */
+  --type-hero: 900 80px/1.08 var(--display);
+  --type-title: 850 48px/1.1 var(--display);
+  --type-section: 800 32px/1.1 var(--display);
+  --type-card: 750 24px/1.2 var(--display);
+  --type-lead: 500 20px/1.4 var(--font);
+  --type-body: 450 16px/1.5 var(--font);
+  --type-label: 650 14px/1.4 var(--font);
+  --type-caption: 500 12px/1.5 var(--font);
+
+  /* space */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+
+  /* radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* size */
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --touch-target: 44px;
+  --control-md: 48px;
+  --control-lg: 56px;
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-press: 160ms;
+  --duration-popover: 180ms;
+  --duration-base: 200ms;
+  --duration-modal: 250ms;
+  --duration-slow: 360ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* layout */
+  --gutter-mobile: 16px;
+  --gutter-desktop: 32px;
+  --width-reading: 680px;
+  --width-content: 1280px;
+
+  /* shadow */
+  --shadow-card: 0 2px 8px #2302220a;
+  --shadow-popover: 0 8px 32px #2302221a;
+  --shadow-modal: 0 20px 80px #23022230;
+}
+
+.ds-phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: balance;
+}

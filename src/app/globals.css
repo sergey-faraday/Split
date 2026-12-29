@@ -1,0 +1,378 @@
+/**
+ * Design tokens and global rules. The only file with raw colour, radius and motion values.
+ * What the roles mean and how to use them: docs/design.md.
+ */
+@import "tailwindcss";
+
+/* Styles for the time when the on-screen keyboard is open, see src/hooks/use-keyboard.ts. */
+@custom-variant keyboard (:root[data-keyboard="open"] &);
+
+:root {
+  /* Palette of the brand. The reasons are in docs/design.md. */
+  --ink: #230222;
+  --lime: #d8fa14;
+  --white: #ffffff;
+  --surface: #f5f4f2;
+  --line: #e6e3e6;
+  --lavender: #e1d9ff;
+  --lavender-soft: #f1ecff;
+  --mint: #cdf4df;
+  --rose: #ffdbef;
+  --peach: #ffddbf;
+  --sky: #cdf0ff;
+  --butter: #feeca7;
+
+  /* Roles. Components use roles, and the palette only for avatars and decoration. */
+  --background: var(--white);
+  --foreground: var(--ink);
+  --primary: var(--lime);
+  --primary-hover: #c4e80a;
+  --dark: var(--ink);
+  --dark-hover: #482046;
+  --muted: var(--surface);
+  --muted-foreground: #706673;
+  --accent-foreground: #5b4c64; /* secondary text on lavender */
+  --border: var(--line);
+  --input: #89818a;
+  --ring: #6738c1;
+  --destructive: #b42337;
+  --destructive-hover: #911e2e;
+  --error-soft: #ffdce2;
+  --error-foreground: #811e2e;
+  --warning-soft: #ffedc5;
+  --warning-foreground: #643900;
+
+  /* Money roles. Colour is the third carrier of meaning after the word and the sign. */
+  --positive: #10694c;
+  --negative: #704307;
+
+  /* Categories in the chart. Every sector has its name and sum next to it. */
+  --food: #ed753e;
+  --transport: #6c49bd;
+  --lodging: #17886a;
+  --fun: #c43580;
+  --shopping: #147aa4;
+  --other: #85583f;
+
+  --overlay: rgb(35 2 34 / 48%);
+  --shadow-soft: 0 1px 5px #23022214;
+  --shadow-ticket: 0 8px 24px #2302223d;
+
+  /* Motion of the design system: transform and opacity, three curves. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 120ms;
+  --duration-press: 160ms;
+  --duration-base: 200ms;
+  --duration-modal: 250ms;
+
+  /* Written by useKeyboard: what the keyboard covers and what is left visible. */
+  --keyboard-inset: 0px;
+  --visible-top: 0px;
+  --visible-height: 100dvh;
+}
+
+@theme inline {
+  /* The stock palette is switched off: a class such as bg-red-500 does not exist here. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: var(--white);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-mint: var(--mint);
+  --color-rose: var(--rose);
+  --color-peach: var(--peach);
+  --color-sky: var(--sky);
+  --color-butter: var(--butter);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-dark: var(--dark);
+  --color-dark-hover: var(--dark-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-error-soft: var(--error-soft);
+  --color-error-foreground: var(--error-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-food: var(--food);
+  --color-transport: var(--transport);
+  --color-lodging: var(--lodging);
+  --color-fun: var(--fun);
+  --color-shopping: var(--shopping);
+  --color-other: var(--other);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-onest), var(--font-inter), system-ui, sans-serif;
+  --font-weight-*: initial;
+  --font-weight-normal: 500;
+  --font-weight-medium: 550;
+  --font-weight-semibold: 680;
+  --font-weight-bold: 800;
+
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.9375rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 9999px;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-ticket: var(--shadow-ticket);
+
+  /* Phone first; 768 brings the navigation, tables and the chart, 1120 the second column. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 70rem;
+
+  --ease-*: initial;
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+
+  /* Page widths: forms, reading, two columns, the whole group. */
+  --container-form: 36.25rem;
+  --container-page: 45rem;
+  --container-medium: 53.75rem;
+  --container-wide: 68.75rem;
+  --container-site: 80rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    interpolate-size: allow-keywords;
+    scroll-padding-top: 1rem;
+    /* Keeps a focused field above the sticky panel and the keyboard. */
+    scroll-padding-bottom: calc(var(--keyboard-inset) + 8rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-base text-foreground antialiased;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    /* Room to scroll the last field above a keyboard that covers the page, as on iOS. */
+    padding-bottom: var(--keyboard-inset);
+  }
+
+  /* One visible focus style for everything that can be focused. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  h1:focus,
+  main:focus {
+    outline: none;
+  }
+
+  button:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+
+  button,
+  a,
+  summary,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  /* Disclosure opens and closes with its height, where the browser can do it. */
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition:
+      block-size var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* The list of a select in the look of the system. Other browsers show their own list. */
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      display: none;
+    }
+
+    ::picker(select) {
+      margin-block: 0.5rem;
+      padding: 0.375rem;
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      background: var(--background);
+      box-shadow: 0 8px 32px #2302221a;
+    }
+
+    option {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.875rem;
+      outline: none;
+    }
+
+    option:hover,
+    option:focus-visible {
+      background: var(--surface);
+    }
+
+    option:checked {
+      background: var(--lavender);
+      font-weight: 680;
+    }
+
+    option::checkmark {
+      order: 1;
+      margin-left: auto;
+    }
+  }
+}
+
+/* Headings and large sums: Onest, heavy, without tight tracking. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+/* A sum that fills its container; --fit shrinks long ones, see BigMoney. */
+@utility big-money {
+  font-family: var(--font-display);
+  font-size: min(18cqi, var(--fit), var(--largest, 4rem));
+  font-weight: 830;
+  line-height: 1.1;
+  letter-spacing: normal;
+}
+
+/* The guilloche rosette of the brand, painted with the current colour. */
+@utility rosette {
+  position: absolute;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url("../assets/brand/rosette.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+@utility pressable {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-fast) ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+/* Appears once when the element is added to the page: errors, confirmations. */
+@utility appear {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* A pending link reacts only if the page takes noticeable time. */
+@utility pending-hint {
+  opacity: 0;
+  animation: pending-hint 600ms 120ms var(--ease-out) infinite alternate;
+}
+
+@keyframes pending-hint {
+  to {
+    opacity: 1;
+  }
+}
+
+@utility dialog-motion {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+
+  &::backdrop {
+    background: var(--overlay);
+    opacity: 0;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+
+  &[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--duration-modal);
+
+    &::backdrop {
+      opacity: 1;
+      transition-duration: var(--duration-modal);
+    }
+  }
+
+  @starting-style {
+    &[open],
+    &[open]::backdrop {
+      opacity: 0;
+    }
+
+    &[open] {
+      transform: scale(0.96);
+    }
+  }
+}
+
+/* Answers to the keyboard are instant: people who press keys do not wait for the motion. */
+:root[data-input="keyboard"] :is(*, ::before, ::after, ::backdrop, ::details-content) {
+  transition-duration: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::details-content {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

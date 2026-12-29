@@ -1,0 +1,24 @@
+# Only the database for local work. The application runs on the host: `pnpm dev`.
+name: sochtemsya
+
+services:
+  db:
+    image: postgres:17-alpine
+    # One service needs no network of its own: Docker runs out of address pools on busy machines.
+    network_mode: bridge
+    environment:
+      POSTGRES_USER: sochtemsya
+      POSTGRES_PASSWORD: local
+      POSTGRES_DB: sochtemsya
+    ports:
+      - "127.0.0.1:54360:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sochtemsya -d sochtemsya"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

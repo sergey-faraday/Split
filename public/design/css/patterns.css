@@ -1,0 +1,323 @@
+/* Patterns. All proportions depend on the width of the example. */
+.pt-example {
+  container: pattern / inline-size;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: clamp(18px, 3cqi, 36px);
+  overflow: clip;
+  color: var(--ink);
+  background: var(--surface);
+  font: var(--type-body);
+  letter-spacing: -.022em;
+  overflow-wrap: anywhere;
+}
+.pt-example *, .pt-example *::before, .pt-example *::after {box-sizing:border-box; min-width:0}
+.pt-example :where(h3,p,blockquote,figure,form,ul,li,button) {padding:0; margin:0; border:0}
+.pt-example :where(button, input) {color:inherit; font:inherit; letter-spacing:inherit; background:none}
+.pt-example :where(a) {color:inherit; text-decoration:none}
+.pt-example :where(button, summary) {cursor:pointer; touch-action:manipulation}
+.pt-example :where([hidden]) {display:none !important}
+.pt-example :where(:focus-visible) {outline:3px solid var(--focus); outline-offset:3px}
+.pt-example :where(svg) {flex-shrink:0; vertical-align:middle}
+.pt-example :where(p) {font:450 clamp(15px, 1.85cqi, 17px)/1.45 var(--font); letter-spacing:-.02em; text-wrap:pretty}
+.pt-example :where(small) {color:var(--muted); font:500 14px/1.43 var(--font); letter-spacing:-.015em; display:block}
+.pt-example :where(b) {font-weight:690}
+.pt-example :where(figure, section, article, blockquote) {max-width:100%}
+.pt-example .pt-img {display:block; width:100%; height:100%; object-fit:cover; object-position:center}
+.pt-example .pt-white {background:white; color:var(--ink)}
+.pt-example .pt-acid {background:var(--lime); color:var(--ink)}
+.pt-example .pt-black {background:var(--ink); color:white}
+.pt-example .pt-mint {background:var(--mint); color:var(--ink)}
+.pt-example .pt-lavender {background:var(--lavender); color:var(--ink)}
+.pt-example .pt-coral {background:#ffe2e0; color:var(--bad)}
+.pt-example .pt-stack {display:flex; flex-direction:column; gap:clamp(16px,2.35cqi,24px); align-items:flex-start}
+.pt-example .pt-stack > * {max-width:100%}
+.pt-example .pt-pad {padding:clamp(20px,5.5cqi,60px)}
+.pt-example .pt-narrow {width:min(100%,800px); margin-inline:auto}
+.pt-example .pt-center, .pt-example .pt-center > .pt-paper {text-align:center; align-items:center; justify-content:center}
+.pt-example .pt-center > .pt-paper > p {text-wrap:balance;letter-spacing:normal}
+.pt-example .pt-title {font:900 clamp(32px,6.1cqi,64px)/1.1 var(--display); letter-spacing:normal; text-wrap:balance; margin:0; color:inherit}
+.pt-example .pt-title.pt-small {font-size:clamp(21px,2.55cqi,27px); font-weight:780; line-height:1.12; letter-spacing:normal}
+.pt-example .pt-title.pt-medium {font-size:clamp(26px,4.18cqi,41px); line-height:1.05; font-weight:850; letter-spacing:normal}
+.pt-example .pt-title.pt-big {font-size:clamp(31px,8.45cqi,92px); line-height:1.08; letter-spacing:normal}
+.pt-example .pt-title em {color:var(--lime); font-style:normal}
+.pt-example .pt-lead {font:500 clamp(16px,2.25cqi,22px)/1.38 var(--font); max-width:min(100%,47ch); letter-spacing:-.03em; text-wrap:pretty}
+.pt-example .pt-eyebrow {display:block; font-size:14px; font-weight:700; letter-spacing:-.015em}
+.pt-example .pt-twist {color:var(--ink); width:clamp(108px,17cqi,172px); height:auto}
+.pt-example .pt-black .pt-twist {color:var(--lime)}
+.pt-example .pt-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  border:0; border-radius:999px; padding:13px 22px; min-height:50px;
+  color:var(--ink); background:var(--lime); font:700 16px/1.25 var(--font);
+  letter-spacing:-.025em; text-align:center; text-decoration:none;
+  touch-action:manipulation;
+}
+.pt-example .pt-btn.pt-black {color:white; background:var(--ink)}
+.pt-example .pt-btn.pt-white, .pt-example .pt-btn.pt-round {background:white}
+.pt-example .pt-btn.pt-link, .pt-example .pt-btn.pt-back {background:none; color:inherit; min-height:44px; padding:8px 0; text-decoration:underline; text-underline-offset:4px}
+.pt-example .pt-btn.pt-back {flex-direction:row-reverse}
+.pt-example .pt-btn.pt-round {width:46px; height:46px; min-height:46px; padding:0; flex-shrink:0}
+.pt-example .pt-btn:active:not(:disabled), .pt-example .pt-card:active {opacity:.84}
+.pt-example .pt-btn:disabled {opacity:.5; cursor:default}
+.pt-copy-icon {display:inline-grid; flex:none; place-items:center}
+.pt-copy-icon > svg {grid-area:1/1}
+.pt-copy-icon > svg:last-child, [data-copied] > .pt-copy-icon > svg:first-child {opacity:0}
+[data-copied] > .pt-copy-icon > svg:last-child {opacity:1; stroke-width:2.6}
+.pt-example .pt-badge {display:inline-grid; place-items:center; flex:0 0 auto; border-radius:50%; width:48px; height:48px; background:var(--surface); color:var(--ink)}
+.pt-example .pt-badge.pt-acid {background:var(--lime)}
+.pt-example .pt-badge.pt-white {background:white}
+.pt-example .pt-badge.pt-coral {background:#ffe2e0; color:var(--bad)}
+.pt-example .pt-badge.pt-huge {width:clamp(76px,10cqi,105px); height:auto; aspect-ratio:1}
+.pt-example .pt-badge.pt-huge svg {width:55%; height:55%; stroke-width:2.6px}
+/* Application */
+.pt-example .pt-stage {display:grid; justify-items:center; padding:clamp(14px,6.2cqi,62px)}
+.pt-example .pt-paper {width:min(100%,448px); border-radius:clamp(20px,3cqi,32px); background:white; color:var(--ink); padding:clamp(18px,4.3cqi,36px); box-shadow:0 6px 28px #23022205}
+.pt-example .pt-paper.pt-stack > :is(.pt-row, .pt-form, .pt-btn, .pt-progress, .pt-notices, .pt-alert, .pt-hint, .pt-list) {width:100%}
+.pt-example .pt-paper .pt-title.pt-medium {font-size:clamp(24px,3.95cqi,35px)}
+.pt-example .pt-row {display:flex; align-items:center; gap:12px}
+.pt-example .pt-row > :first-child:not(.pt-badge), .pt-example .pt-row > div {flex:1}
+.pt-example .pt-row > b {white-space:nowrap}
+.pt-example .pt-total {width:100%; display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap}
+.pt-example .pt-total b {white-space:nowrap; font-variant-numeric:tabular-nums}
+.pt-example .pt-paper > .pt-total {padding-top:16px; border-top:1px solid var(--line)}
+.pt-example .pt-sticker {width:108px; height:108px; position:relative; display:grid; place-items:center; color:var(--lime); background:var(--ink); border-radius:34% 49% 39% 53%; transform:rotate(-12deg)}
+.pt-example .pt-sticker > svg:last-child {position:absolute; right:-7px; bottom:0; width:42px; height:42px; padding:6px; border-radius:50%; color:var(--ink); background:var(--lime); stroke-width:3; transform:rotate(12deg)}
+.pt-example .pt-form label {width:100%; display:grid; gap:7px; font-weight:660; font-size:15px}
+.pt-example .pt-form input {font:750 clamp(24px,4.1cqi,38px)/1.1 var(--display); letter-spacing:normal; background:white; color:var(--ink); width:100%; border:1px solid #827784; border-radius:14px; padding:13px 15px}
+.pt-example .pt-form input:focus {border-color:var(--ink)}
+.pt-example .pt-form input[aria-invalid=true] {border-color:var(--bad); box-shadow:inset 0 0 0 1px var(--bad)}
+.pt-example .pt-form .pt-btn {width:100%}
+.pt-example .pt-hint {font-size:14px; font-weight:530; color:var(--good)}
+.pt-example .pt-hint strong {display:block; color:var(--ink); font:850 clamp(26px,4cqi,40px)/1.1 var(--display); letter-spacing:normal}
+.pt-example .pt-form:has([aria-invalid=true]) .pt-hint {color:var(--bad)}
+.pt-example .pt-parts {display:grid; gap:8px; width:100%}
+.pt-example .pt-alert {background:#ffeded; border-radius:16px; padding:16px; color:#8c0a24}
+.pt-example .pt-alert.pt-verified {background:var(--mint); color:var(--good)}
+.pt-example .pt-alert p {font-size:15px; margin-top:6px}
+.pt-example .pt-help {display:grid; grid-template-columns:1fr 1.45fr; gap:clamp(24px,5cqi,52px)}
+.pt-example .pt-notice {display:flex; align-items:center; gap:4px}
+.pt-example .pt-notice + .pt-notice {border-top:1px solid var(--line)}
+.pt-example .pt-notice a {flex:1; padding:15px 0}
+.pt-example .pt-progress progress {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+.pt-example .pt-track {display:block; width:100%; margin-bottom:14px; border-radius:99px; height:12px; overflow:hidden; background:var(--surface)}
+.pt-example .pt-track span {display:block; height:100%; background:var(--ink); border-radius:inherit; transform:translateX(-100%)}
+.pt-example .pt-progress p {min-height:2.9em}
+.pt-example .pt-list {display:grid; list-style:none; gap:20px}
+/* Editorial blocks */
+.pt-example .pt-faq {width:100%; border-top:1px solid #23022224}
+.pt-example .pt-faq details {border-bottom:1px solid #23022224}
+.pt-example .pt-faq summary {list-style:none; display:flex; align-items:center; justify-content:space-between; gap:15px; padding:18px 0; font:710 clamp(17px,2.1cqi,21px)/1.28 var(--font); letter-spacing:-.035em}
+.pt-example .pt-faq summary::-webkit-details-marker {display:none}
+.pt-example .pt-faq details[open] svg {transform:rotate(45deg)}
+.pt-example .pt-faq p {padding:0 24px 20px 0}
+.pt-example .pt-strip {display:flex; width:100%; align-items:center; gap:18px; padding:clamp(20px,3.4cqi,36px); border-radius:clamp(16px,2.6cqi,30px)}
+.pt-example .pt-strip > div {flex:1}
+.pt-example .pt-strip p {margin-top:4px; font-size:16px}
+.pt-example .pt-note {display:flex; gap:16px; background:var(--lavender); padding:clamp(18px,3.5cqi,32px); border-radius:22px}
+.pt-example .pt-callout {padding-block:clamp(48px,9cqi,96px)}
+.pt-example .pt-callout .pt-btn, .pt-example .pt-hero .pt-btn {margin-top:8px}
+.pt-example .pt-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:clamp(12px,2cqi,22px)}
+.pt-example .pt-card, .pt-example .pt-mini {display:flex; flex-direction:column; align-items:flex-start; gap:20px; padding:clamp(16px,2.5cqi,26px); border-radius:clamp(16px,2.55cqi,26px); overflow:hidden}
+.pt-example .pt-card {touch-action:manipulation}
+.pt-example .pt-card > div, .pt-example .pt-mini > div {flex:1}
+.pt-example .pt-card p {margin-top:8px}
+.pt-example .pt-card :is(.pt-img,.pt-arrow) {align-self:center}
+.pt-example .pt-card .pt-img {aspect-ratio:1.4; height:auto; border-radius:16px}
+.pt-example .pt-card .pt-arrow {display:grid; place-items:center; align-self:flex-end; color:white; background:var(--ink); width:40px; height:40px; border-radius:50%}
+.pt-example .pt-mini {padding-inline:0; gap:12px}
+.pt-example .pt-grid .pt-mini > .pt-badge {margin-bottom:8px}
+.pt-example .pt-grid :is(.pt-card,.pt-mini) p {font-size:clamp(15px,1.7cqi,16px)}
+.pt-example .pt-panel, .pt-example .pt-wide > .pt-pad {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center}
+.pt-example .pt-panel.pt-pad, .pt-example .pt-wide > .pt-pad {gap:clamp(24px,4.6cqi,48px)}
+.pt-example .pt-panel > .pt-img {height:0; min-height:100%; align-self:stretch}
+.pt-example .pt-panel > .pt-stack.pt-pad {min-height:clamp(360px,46cqi,530px); justify-content:center}
+.pt-example .pt-panel .pt-title:not(.pt-medium) {font-size:clamp(33px,5.55cqi,60px)}
+.pt-example .pt-panel .pt-title.pt-big {font-size:clamp(40px,7.5cqi,80px)}
+.pt-example .pt-panel .pt-paper {padding:clamp(18px,3.25cqi,34px)}
+.pt-example .pt-panel .pt-tabs {min-height:265px}
+.pt-example .pt-wide > .pt-img {aspect-ratio:2.45; height:auto}
+.pt-example .pt-hero > .pt-img {height:auto; aspect-ratio:2.75; object-position:center 46%}
+.pt-example .pt-summary {gap:12px}
+.pt-example .pt-summary .pt-path {margin-top:8px; border-top:1px solid var(--line); padding-top:20px}
+.pt-example .pt-counter, .pt-example .pt-counter > div {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px}
+.pt-example .pt-counter {width:100%; font-weight:650; font-size:15px}
+.pt-example .pt-counter b {font-size:20px; width:2ch; text-align:center}
+.pt-example .pt-counter .pt-btn.pt-round {width:44px; background:var(--surface); height:44px}
+.pt-example .pt-controls, .pt-example .pt-socials {display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap}
+.pt-example .pt-controls {padding:16px 0; font:680 14px/1.2 var(--font); font-variant-numeric:tabular-nums}
+.pt-example .pt-jump, .pt-example .pt-distribution {display:none}
+.pt-example .pt-share-status:empty {display:none}
+.pt-example .pt-carousel .pt-slides {touch-action:pan-y pinch-zoom; display:grid; isolation:isolate}
+.pt-example .pt-slides > div {display:grid; grid-area:1/1; opacity:1; visibility:visible; z-index:1}
+.pt-example .pt-slides > [aria-hidden=true] {opacity:0; visibility:hidden; pointer-events:none; z-index:0}
+.pt-example .pt-divider {display:flex; width:100%; align-items:center; gap:16px; margin-block:12px}
+.pt-example .pt-divider::before, .pt-example .pt-divider::after {content:''; flex:1; height:1px; background:#23022236}
+.pt-example .pt-logos {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; width:100%}
+.pt-example .pt-logos > div {aspect-ratio:2; border-radius:clamp(14px,2.4cqi,26px); display:grid; place-items:center}
+.pt-example .pt-logos img {display:block; width:66%; height:auto}
+.pt-example .pt-logos .pt-mark {width:24%}
+.pt-example .pt-tabs {display:flex; flex-direction:column; gap:22px; width:100%; align-items:stretch}
+.pt-example .pt-tabrow {align-self:flex-start; position:relative; max-width:100%; display:grid; grid-template-columns:repeat(var(--pt-count), minmax(0,1fr)); padding:4px; border-radius:28px; background:#2302220d}
+.pt-example .pt-tabrow :is([role=tab],.pt-tab-mask > span) {display:grid; place-items:center; text-align:center; font:680 15px/1.2 var(--font); padding:10px 15px; border-radius:99px; min-height:44px; letter-spacing:-.023em}
+.pt-example .pt-tabrow [aria-selected=true] {color:white; background:var(--ink)}
+.pt-example .pt-tab-mask {display:none}
+@supports (clip-path:inset(0 round 999px)) {
+  .pt-example .pt-tabrow [aria-selected=true] {color:inherit; background:none}
+  .pt-example .pt-tab-mask {display:grid; grid-template-columns:inherit; position:absolute; inset:4px; background:var(--ink); color:white; pointer-events:none; user-select:none}
+}
+.pt-example :where([role=tabpanel]) {display:grid; align-items:start; gap:18px}
+.pt-example [role=tabpanel] .pt-btn {justify-self:start}
+.pt-example [role=tabpanel] .pt-panel {border-radius:clamp(18px,2.8cqi,30px); overflow:hidden}
+.pt-example .pt-path {width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; font-weight:620}
+.pt-example .pt-path span {display:inline-flex; align-items:center; gap:6px}
+.pt-example .pt-path b {white-space:nowrap}
+.pt-example .pt-bar {background:linear-gradient(to top, #2302220c 9px, transparent 9px)}
+.pt-example .pt-bar i {display:block; height:9px; margin-top:10px; background:var(--ink); border-radius:99px}
+.pt-example .pt-fact strong {font:900 clamp(48px,15.5cqi,163px)/.98 var(--display); letter-spacing:normal}
+.pt-example .pt-fact .pt-title {max-width:min(100%,21ch)}
+.pt-example .pt-step {width:100%; display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,4cqi,44px); padding-top:20px; border-top:1px solid #23022225}
+.pt-example .pt-step > b {font:850 clamp(21px,2.55cqi,27px)/1.1 var(--display); letter-spacing:normal}
+.pt-example .pt-step p {margin-top:8px}
+.pt-example .pt-video {padding:clamp(14px,3.4cqi,36px)}
+.pt-example .pt-video video {display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:clamp(12px,2.5cqi,24px); background:var(--lime)}
+.pt-example .pt-video figcaption {display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:22px 0}
+.pt-example .pt-video .pt-btn {margin-top:12px}
+@container pattern (min-width:741px) {
+  .pt-example .pt-jump {position:relative; display:grid; grid-template-columns:repeat(var(--pt-count),1fr); width:min(64%,560px)}
+  .pt-example .pt-jump button {border-radius:8px; min-height:44px; padding:6px 10px; color:var(--muted)}
+  .pt-example .pt-jump button[aria-pressed=true] {color:var(--ink)}
+  .pt-example .pt-jump::after {
+    content:''; position:absolute; inset:auto auto 0 0; width:calc(100% / var(--pt-count)); height:3px;
+    border-radius:12px; background:var(--ink); transform:translateX(calc(var(--pt-index,0) * 100%)); pointer-events:none;
+  }
+  .pt-example .pt-breakdown {display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:center; width:min(100%,930px); gap:4cqi}
+  .pt-example .pt-breakdown .pt-title {font-size:clamp(36px,5.7cqi,60px); letter-spacing:normal}
+  .pt-example .pt-breakdown > .pt-stack {width:100%; padding-right:2cqi}
+  .pt-example .pt-breakdown .pt-tabs {min-height:326px}
+  .pt-example .pt-distribution {display:block; position:relative; overflow:hidden; width:100%; height:34px; border-radius:12px}
+  .pt-example .pt-distribution i {position:absolute; inset:0}
+  .pt-example :is(.pt-distribution i,.pt-bar):nth-child(1) {--pt-color:var(--ink)}
+  .pt-example :is(.pt-distribution i,.pt-bar):nth-child(2) {--pt-color:var(--lilac)}
+  .pt-example :is(.pt-distribution i,.pt-bar):nth-child(3) {--pt-color:var(--orange)}
+  .pt-example .pt-distribution i, .pt-example .pt-bar i {background-color:var(--pt-color)}
+  .pt-example .pt-bar {padding:3px 0}
+}
+@container pattern (max-width: 740px) {
+  .pt-example .pt-panel, .pt-example .pt-wide > .pt-pad, .pt-example .pt-help {grid-template-columns:1fr}
+  .pt-example .pt-panel > .pt-stack.pt-pad {min-height:0}
+  .pt-example .pt-panel > .pt-img {aspect-ratio:1.85; height:auto; min-height:0}
+  .pt-example .pt-panel .pt-paper {width:100%}
+  .pt-example .pt-grid {grid-template-columns:1fr}
+  .pt-example .pt-card {display:grid; grid-template-columns:minmax(50px,20%) 1fr auto; align-items:center}
+  .pt-example .pt-card .pt-img {aspect-ratio:1}
+  .pt-example .pt-card .pt-arrow {align-self:center}
+  .pt-example .pt-mini {padding:0; display:grid; grid-template-columns:auto 1fr; column-gap:15px; row-gap:4px; align-items:start}
+  .pt-example .pt-mini .pt-badge {grid-row:span 2}
+  .pt-example .pt-strip {flex-direction:column; align-items:flex-start}
+  .pt-example .pt-hero > .pt-img, .pt-example .pt-wide > .pt-img {aspect-ratio:1.65}
+}
+@container pattern (max-width: 510px) {
+  .pt-example .pt-card {display:flex; gap:15px; align-items:flex-start; position:relative}
+  .pt-example .pt-card .pt-img {aspect-ratio:1.7}
+  .pt-example .pt-card .pt-arrow {position:absolute; right:16px; top:16px}
+  .pt-example .pt-card .pt-img ~ .pt-arrow {right:24px; top:24px}
+  .pt-example .pt-panel > .pt-img {aspect-ratio:1.45}
+  .pt-example .pt-stage .pt-strip {gap:14px}
+  .pt-example .pt-tabrow {width:100%}
+  .pt-example .pt-tabrow :is([role=tab],.pt-tab-mask > span) {padding:10px 5px; font-size:14px}
+  .pt-example .pt-logos > div {aspect-ratio:1.35}
+  .pt-example .pt-logos img {width:82%}
+  .pt-example .pt-logos .pt-mark {width:35%}
+  .pt-example .pt-video .pt-faq p {padding-right:0}
+  .pt-example .pt-socials {gap:10px}
+  .pt-example .pt-badge:not(.pt-huge) {width:40px; height:40px}
+  .pt-example .pt-badge:not(.pt-huge) svg {width:21px; height:21px}
+  .pt-example .pt-row {gap:8px}
+  .pt-example .pt-row b {font-size:15px}
+  .pt-example .pt-notice .pt-badge {display:none}
+  .pt-example .pt-btn:not(.pt-round,.pt-link,.pt-back) {font-size:15px; padding-inline:16px}
+  .pt-example .pt-note {flex-direction:column}
+  .pt-example .pt-summary .pt-title {font-size:32px}
+}
+@container pattern (max-width: 365px) {
+  .pt-example .pt-paper {padding:16px}
+  .pt-example .pt-pad {padding-inline:16px}
+  .pt-example .pt-row > b {white-space:normal}
+  .pt-example .pt-counter {gap:8px}
+  .pt-example .pt-counter > div {gap:3px}
+  .pt-example .pt-calculator .pt-btn:not(.pt-round) {padding:12px}
+  .pt-example .pt-tabrow :is([role=tab],.pt-tab-mask > span) {font-size:13px}
+  .pt-example .pt-paper .pt-row > b {font-size:14px}
+  .pt-example .pt-title.pt-big {font-size:9.3cqi}
+}
+/* Typing, changing sums and the keyboard give an instant result. */
+:where(html:not([data-input=keyboard])) .pt-example .pt-alert {transition:background-color var(--duration-fast) ease, color var(--duration-fast) ease}
+:where(html:not([data-input=keyboard])) .pt-example .pt-slides > div {transition:opacity var(--duration-base) var(--ease-out), visibility var(--duration-base)}
+:where(html:not([data-input=keyboard])) .pt-example .pt-slides > [aria-hidden=true] {transition-duration:var(--duration-press)}
+:where(html:not([data-input=keyboard])) :is(.pt-example,.pt-doc) .pt-copy-icon > svg {transition:opacity var(--duration-fast) ease}
+@media (hover:hover) and (pointer:fine) {
+  .pt-example .pt-btn:hover:not(:disabled) {box-shadow:inset 0 0 0 55px #23022211}
+  .pt-example .pt-btn.pt-black:hover:not(:disabled) {box-shadow:inset 0 0 0 55px #ffffff2c}
+  .pt-example .pt-notice a:hover b {text-decoration:underline}
+  .pt-example .pt-carousel .pt-img {cursor:grab; user-select:none}
+  .pt-example .pt-carousel [data-dragging] .pt-img {cursor:grabbing}
+  .pt-example .pt-jump button {transition:background-color var(--duration-fast) ease, color var(--duration-fast) ease}
+  .pt-example .pt-jump button:hover, .pt-example .pt-tabrow button[aria-selected=false]:hover {background-color:#2302220b; color:var(--ink)}
+  .pt-example .pt-tabrow button {transition:background-color var(--duration-fast) ease}
+  .pt-example .pt-card .pt-arrow {transition:background-color var(--duration-fast) ease, color var(--duration-fast) ease}
+  .pt-example .pt-card:hover .pt-arrow {color:var(--ink); background-color:white}
+  .pt-example .pt-card.pt-white:hover .pt-arrow {background-color:var(--lime)}
+}
+@container pattern (min-width:741px) {
+  @media (hover:hover) and (pointer:fine) {
+    .pt-example .pt-distribution i {transition:background-color var(--duration-fast) ease}
+    .pt-example .pt-breakdown:has(.pt-bar:nth-child(1):hover) .pt-distribution i:not(:nth-child(1)),
+    .pt-example .pt-breakdown:has(.pt-bar:nth-child(2):hover) .pt-distribution i:not(:nth-child(2)),
+    .pt-example .pt-breakdown:has(.pt-bar:nth-child(3):hover) .pt-distribution i:not(:nth-child(3)) {
+      background-color:color-mix(in srgb,var(--pt-color) 18%,white);
+    }
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example :is(.pt-btn,.pt-card,.pt-notice a) {
+    transition:transform var(--duration-press) var(--ease-out), opacity var(--duration-fast) ease;
+  }
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example :is(.pt-btn:not(:disabled),.pt-card,.pt-notice a):active {transform:scale(.97)}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-faq summary svg {transition:transform var(--duration-popover) var(--ease-in-out)}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-tab-mask {transition:clip-path var(--duration-modal) var(--ease-in-out)}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-jump::after {transition:transform var(--duration-base) var(--ease-in-out)}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-distribution i {transition:transform var(--duration-modal) var(--ease-in-out), background-color var(--duration-fast) ease}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) :is(.pt-example,.pt-doc) .pt-copy-icon > svg {
+    transition:opacity var(--duration-fast) ease, transform var(--duration-popover) var(--ease-out);
+  }
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) :is(.pt-example,.pt-doc) :not([data-copied]) > .pt-copy-icon > svg:last-child {transform:translateY(3px) scale(.92)}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) :is(.pt-example,.pt-doc) [data-copied] > .pt-copy-icon > svg:first-child {transform:translateY(-3px) scale(.92)}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example progress:not([value="0"]) + .pt-track span {transition:transform var(--duration-base) linear}
+  :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example[data-pattern=success-screen] .pt-huge svg {clip-path:inset(0); transition:clip-path var(--duration-modal) var(--ease-out)}
+  @starting-style {
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example[data-pattern=success-screen] .pt-huge svg {clip-path:inset(0 100% 0 0)}
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-slides > div {
+      transition-property:opacity,visibility,transform;
+    }
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-slides > [data-dragging] {
+      transform:translateX(clamp(-24%,var(--pt-distance,0px),24%)); transition-property:opacity,visibility;
+    }
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example :is(a.pt-btn:not(.pt-round),[data-pt=next],[data-pt=prev]) > svg {transition:transform var(--duration-press) var(--ease-out)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example :is(a.pt-btn:not(.pt-round,.pt-back,[download]),[data-pt=next]):hover > svg {transform:translateX(3px)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example :is(.pt-back,[data-pt=prev]):hover > svg {transform:translateX(-3px)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example a[download]:hover > svg {transform:translateY(2px)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example :is(.pt-sticker,.pt-card .pt-badge,.pt-card .pt-img) {transition:transform var(--duration-modal) var(--ease-out)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-paper:has(> .pt-btn:hover) .pt-sticker {transform:rotate(-3deg) translateY(-4px)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-card:hover .pt-badge {transform:translateY(-4px) rotate(-7deg)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-card:hover .pt-img {transform:scale(1.045)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-card .pt-arrow svg {transition:transform var(--duration-press) var(--ease-out)}
+    :where(html:not([data-motion=reduce],[data-input=keyboard])) .pt-example .pt-card:hover .pt-arrow svg {transform:translate(9%,-9%)}
+  }
+}
+@media (forced-colors:active) {
+  .pt-example .pt-tabrow [aria-selected=true] {outline:2px solid Highlight; outline-offset:-3px}
+  .pt-example .pt-tab-mask, .pt-example .pt-track {display:none}
+  .pt-example .pt-progress progress {position:static; width:100%; height:12px; clip-path:none; margin-bottom:14px}
+}
